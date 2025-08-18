@@ -17,6 +17,10 @@ document.body.append(containerEl)
 
 let product = ['Арбуз', 'Книга', 'Кофе', 'Макароны', 'Молоко', 'Сахар', 'Яблоки']
 
+function capitalizeFirstLetter(val) {
+    return String(val).charAt(0).toUpperCase() + String(val).slice(1);
+}
+
 function renderList(arr) {
     listEl.innerHTML = ''
     for (let i = 0; i < arr.length; i++) {
@@ -36,7 +40,8 @@ renderList(product)
 
 btnAddEl.onclick = function () {
     let newProduct = prompt('Введите название товара')
-    if (newProduct === null || newProduct === '') {
+    newProduct = capitalizeFirstLetter(newProduct)
+    if (newProduct === null || newProduct.trim() === '') {
         alert('Название товара не введено!')
 
     } else {

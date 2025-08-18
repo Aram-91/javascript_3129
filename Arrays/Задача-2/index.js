@@ -47,7 +47,7 @@ console.log(createFilter(userHeight,160))
 
 btnAddEl.onclick = function() {
     let adding = prompt('Введите рост ученика')
-    if (adding !== null && adding !== '') {
+    if (adding !== null && adding.trim() !== '') {
         userHeight.push(adding)
         renderList(userHeight)
     }else {alert('Рост не введен')}

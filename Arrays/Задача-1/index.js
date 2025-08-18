@@ -37,7 +37,7 @@ renderList(books)
 function createFilter(arr, search) {
     let res = -1
     for (let i = 0; i < arr.length; i++) {
-        if (books[i] === search) {
+        if (arr[i] === search) {
             res = i
             break
         }
@@ -47,7 +47,9 @@ function createFilter(arr, search) {
 
 bookAddBtnEl.onclick = function () {
     let bookName = prompt('Введите название книги')
-    if (bookName !== null && bookName !== '') {
+    bookName = capitalizeFirstLetter(bookName)
+    if (bookName !== null && bookName.trim() !== '') {
+        
         books.push(bookName)
         renderList(books)
     }
@@ -61,11 +63,22 @@ searchBtnEl.onclick = function () {
     let booksearch = prompt('Введите название книги для поиска')
     let nameSearch = createFilter(books, booksearch)
     if (nameSearch > -1) {
-        console.log(nameSearch)
-        document.querySelector(`li:nth-child(${nameSearch + 1})`).style.cssText ='background-color: yellow; width: fit-content' 
+        let allItem = document.querySelectorAll('li')
+        for (let i = 0; i < allItem.length; i++) {
+            allItem[i].style.backgroundColor = ''
+            allItem[i].style.width = ''
+        }
+        allItem[nameSearch].style.cssText = 'background-color: yellow; width: fit-content'
     }
-     else {
+    else {
         alert('Книга не найдена')
     }
 }
+
+function capitalizeFirstLetter(val) {
+    return String(val).charAt(0).toUpperCase() + String(val).slice(1);
+}
+
+
+
 
