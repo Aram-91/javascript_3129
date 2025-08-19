@@ -1,0 +1,61 @@
+.container {
+    padding: 20px;
+}
+
+.title {
+    margin: 0 0 20px;
+}
+
+.btnBlok{
+    display: flex;
+    gap: 10px; 
+    margin-bottom: 20px;
+}
+
+.btn {
+    border-radius: 10px;
+    font-size: 16px;
+    padding: 12px 20px;
+    color: #fff;
+    border: none;
+    background-color: green;
+    
+}
+
+.btn:focus {
+    outline: none;
+    background-color: #196419;
+}
+
+.btn:hover {
+    opacity: 0.7;
+}
+
+.btn:active {
+    background-color: #196419;
+    opacity: 1;
+}
+
+.searchBtn {
+    background-color: blue;
+}
+
+.searchBtn:focus {
+    outline: none;
+    background-color: #001075;
+}
+
+.searchBtn:active {
+    background-color: #001075;
+    opacity: 1;
+}
+
+.bookList {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+}
