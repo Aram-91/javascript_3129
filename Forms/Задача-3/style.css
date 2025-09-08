@@ -1,0 +1,50 @@
+.container {
+    padding: 20px;
+}
+
+.card-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 370px;
+    padding: 20px;
+    gap: 10px;
+}
+
+.card-form__text-blok {
+    /* display: flex; */
+}
+
+.card-form__text-name {
+    width: fit-content;
+}
+
+.card-form__text {
+    border: 1px solid #000;
+}
+
+.card-form--focus:focus {
+    border: none;
+    outline: none;
+    background-color: #bbffa5;
+    border-radius: 20px;
+}
+
+/* .card-form__text {
+    display: contents;
+    width: 250px;
+    border: 1px solid #000;
+
+} */
+
+.card-form__color {
+    width: 135px;
+}
+
+.card {
+    width: 300px;
+    height: 150px;
+    border: 1px solid #000;
+    border-radius: 20px;
+    padding: 20px;
+}
+
