@@ -1,0 +1,21 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    gap: 20px;
+}
+
+.form__checkbox {
+    display: flex;
+    flex-direction: column;
+}
+
+.form__textarea {
+    width: 300px;
+    height: 80px;
+}
+
+.form__btn {
+    max-width: fit-content;
+}
+    
