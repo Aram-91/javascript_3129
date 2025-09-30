@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+
+    <script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
+</head>
+
+<body>
+    <form class="form" action="#">
+        <label class="form__film-name" for="film-name">Название:</label>
+        <input class="form__film-value" id="film-name" type="text" name="film-name">
+        <label class="form__genre-name" for="genre-name">Жанр:</label>
+        <input class="form__genre-value" type="text" id="genre-name" name="genre-name">
+        <label class="form__year" for="year">Год:</label>
+        <input class="form__year-value" type="text" id="year" name="year">
+        <input class="form__checked" type="checkbox" id="checked" name="checked">
+        <label class="form__checked-name" for="checked">Успели посмотреть?</label>
+        <button class="form__btn" type="submit">Добавить</button>
+    </form>
+    <select name="film" id="sort-film">
+        <option value="year">Год</option>
+        <option value="name">Название</option>
+        <option value="genre">Жанр</option>
+    </select>
+    <button class="btn-sort" type="button">Сортировать</button>
+    <table class="table">
+        <thead class="table__head">
+            <tr class="table__head-row">
+                <th class="table__head-name">Название</th>
+                <th class="table__head-name">Жанр</th>
+                <th class="table__head-name">Год</th>
+                <th class="table__head-name">Успели посмотреть?</th>
+                <th class="table__head-name">Действие</th>
+            </tr>
+        </thead>
+        <tbody class="table__body">
+
+        </tbody>
+    </table>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
