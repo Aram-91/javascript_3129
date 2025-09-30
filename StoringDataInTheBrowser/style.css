@@ -52,3 +52,7 @@ table {
 .table__head-name {
     padding: 10px;
 }
+
+.form__cancel-edit,.form__update-btn {
+    width: fit-content;
+}

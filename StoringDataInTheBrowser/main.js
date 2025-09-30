@@ -37,11 +37,13 @@ window.addEventListener('DOMContentLoaded', () => {
     const sortBtn = document.querySelector('.btn-sort');
 
     const updateBtn = document.createElement('button')
+    updateBtn.classList.add('form__update-btn')
     updateBtn.textContent = 'Обновить'
     updateBtn.style.display = 'none'
     updateBtn.type = 'submit'
 
     const cancelEdit = document.createElement('button')
+    cancelEdit.classList.add('form__cancel-edit')
     cancelEdit.textContent = 'Отменить редактирование'
     cancelEdit.style.display = 'none'
     cancelEdit.type = 'button'
@@ -64,6 +66,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     function handleEditClick(e) {
+        formBtn.style.display = 'none'
         const index = e.target.getAttribute('data-index')
         const getFilms = getLocalStorageFilm()
         const film = getFilms[index]
@@ -77,11 +80,33 @@ window.addEventListener('DOMContentLoaded', () => {
             activeEditIndex = index
 
             updateBtn.style.display = '';
-            cancelBtn.style.display = '';
+            cancelEdit.style.display = '';
         }
     }
 
+    updateBtn.addEventListener('click', (e) => {
+        const getFilms = getLocalStorageFilm()
+
+        if (activeEditIndex !== null) {
+
+            const updateFilm = {
+                name: nameInput.value.trim(),
+                genre: genreInput.value.trim(),
+                year: yearInput.value.trim(),
+                check: checkInput.checked
+            }
+
+            getFilms[activeEditIndex] = updateFilm
+            setLocalStorageFilm(getFilms)
+            renderTable()
+            resetForm()
+            formBtn.style.display = ''
+             validate.validate().reset()
+        }
+    })
+
     cancelEdit.addEventListener('click', () => {
+        formBtn.style.display = ''
         resetForm()
     })
 
@@ -117,6 +142,7 @@ window.addEventListener('DOMContentLoaded', () => {
             renderTable()
 
             activeEditIndex = null
+
 
         })
 
