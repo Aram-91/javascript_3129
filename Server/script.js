@@ -107,16 +107,6 @@ async function addFilm(film) {
   renderTable();
 }
 
-function getFilterFilms(films, title, genre, releaseYear, isWatched) {
-  return films.filter(film => {
-    const filtTitle = title !== '' ? film.title.toLowerCase().includes(title.toLowerCase()) : true;
-    const filtGenre = genre !== '' ? film.genre.toLowerCase().includes(genre.toLowerCase()) : true;
-    const filtYear = releaseYear ? String(film.releaseYear) === releaseYear : true;
-    const filtWatched = (isWatched !== 'all') ? (film.isWatched === (isWatched === 'yes')) : true;
-    return filtTitle && filtGenre && filtYear && filtWatched
-  })
-}
-
 formFilterEl.addEventListener('submit', (e) => {
   e.preventDefault()
   renderTable()
@@ -135,10 +125,10 @@ selectEl.addEventListener('change', function () {
     isWatchedFilter = 'all'
   }
   else if (this.value === 'yes') {
-    isWatchedFilter = 'yes'
+    isWatchedFilter = 'true'
   }
   else if (this.value === 'no') {
-    isWatchedFilter = 'no'
+    isWatchedFilter = 'false'
   }
   renderTable()
 })
@@ -157,7 +147,6 @@ document.querySelector('.delete').addEventListener('click', async () => {
 
 async function renderTable() {
   // const films = JSON.parse(localStorage.getItem("films")) || [];
-  const films = await serverGetFilms();
 
   // const title = titleEl.value.trim()
   // const genre = genreEl.value.trim()
@@ -166,8 +155,24 @@ async function renderTable() {
   const genre = filterGenreInpEl.value.trim()
   const releaseYear = filterYearInpEl.value.trim()
   const isWatched = isWatchedFilter
+  // const isWatched = isWatched ? 'Да' : 'Нет'
 
-   let filterFilms = getFilterFilms(films, title, genre, releaseYear, isWatched)
+  const params = new URLSearchParams();
+
+  if (title) params.append('title', title);
+  if (genre) params.append('genre', genre);
+  if (releaseYear) params.append('releaseYear', releaseYear);
+  if (isWatched !== 'all') {
+    params.append('isWatched', isWatched);
+  }
+
+    const response = await fetch(`https://sb-film.skillbox.cc/films?${params.toString()}`, {
+    headers: {
+      email: "ovikdevil@gmail.com"
+    }
+  });
+
+  const films = await response.json()
 
   const filmTableBody = document.getElementById("film-tbody");
 
@@ -175,7 +180,7 @@ async function renderTable() {
   filmTableBody.innerHTML = "";
 
   // Then add new rows
-  filterFilms.forEach((film, index) => {
+  films.forEach((film, index) => {
     const row = document.createElement("tr");
     row.innerHTML = `
       <td>${film.title}</td>
@@ -184,7 +189,7 @@ async function renderTable() {
       <td>${film.isWatched ? "Да" : "Нет"}</td>
       <td><button class=" delete delete-btn" data-id="${film.id}">Удалить</button></td>
     `;
-    filmTableBody.appendChild(row);
+    filmTableBody.append(row);
   });
 
 
@@ -192,7 +197,7 @@ async function renderTable() {
     button.addEventListener('click', async (e) => {
       const filmId = e.target.getAttribute('data-id')
       await serverDeleteFilm(filmId)
-      renderTable()
+       await renderTable()
 
     })
   })
