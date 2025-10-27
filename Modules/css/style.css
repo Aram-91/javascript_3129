@@ -1,0 +1,106 @@
+@import "./loader.css";
+
+body {
+    padding: 0 100px;
+    background-color: slategrey;
+}
+
+.app {
+    /* padding: 10px; */
+}
+
+.storage-page {
+    display: grid;
+    grid-template-columns: 80% 20%;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.registration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page-title {
+    margin: 0 0 20px;
+}
+
+.reg-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 50%;
+}
+
+.reg-input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+}
+
+.storage {
+    width: calc(100vw - 200px);
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.storage-head {
+    background-color: black;
+    color: #fff;
+}
+
+.storage-body {
+    background-color: #fff;
+}
+
+.storage-title {
+    padding: 20px;
+    font-size: 22px;
+}
+
+.storage-object {
+    padding: 20px;
+    font-size: 18px;
+}
+
+.storage-object--delete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.btn {
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    color: #fff;
+    background-color: #307941;
+    text-transform: none;
+
+}
+
+.btn--delete {
+    width: 170px;
+    background-color: red;
+    border: none;
+}
+
+.reg-input {
+        padding: 10px;
+    border-radius: 20px;
+    border: none;
+}
+
+.reg-input:focus {
+    outline:2px solid blue ;
+}
+
+.storage-title {
+    cursor: pointer;
+}
+
+.storage-title:hover {
+    background-color: #5e5d5d;
+}

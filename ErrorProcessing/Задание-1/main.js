@@ -3,7 +3,7 @@ function hello() {
     console.log('Skill');
 }
 try {
-    hello();
+    helo();
 } catch (error) {
     console.error('error-massage:', error);
 }
