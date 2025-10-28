@@ -9,7 +9,7 @@ async function navigate(pageName) {
     appEl.append(loader)
 
     if (pageName === 'storage') {
-      const storage =  await import ('./storage-page.js')
+      const storage =  await import ('./storagePage.js')
       storage.default(appEl)
         loader.remove()
         return

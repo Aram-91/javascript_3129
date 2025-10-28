@@ -1,5 +1,5 @@
 import * as components from './components.js'
-import * as storageComponent from './storage-page.js'
+import * as storageComponent from './storagePage.js'
 import * as LSComponent from './localStorage.js'
 import { navigate } from './navigate.js'
 
@@ -46,8 +46,8 @@ export default function createRegPage(containerEl) {
 
         const things =  LSComponent.getLocalStorage()
 
-        const name = inpNameEl.value.trim()
-        const stand = inpStandEl.value.trim()
+        const name = inpNameEl.value.charAt(0).toUpperCase() + inpNameEl.value.slice(1).trim()
+        const stand = inpStandEl.value.charAt(0).toUpperCase() + inpNameEl.value.slice(1).trim().trim()
         const weight = inpWeightEl.value.trim()
         const date = inpDateEl.value.trim()
 
@@ -60,7 +60,7 @@ export default function createRegPage(containerEl) {
 
         things.push(newThing)
         LSComponent.addLocalStorage(things)
-        renderTable(tbodyEl)
+        renderTable(components.tbodyEl)
         formEl.reset()
         navigate('storage')
     })
